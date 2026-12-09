@@ -1,0 +1,5 @@
+# Netlify: Kompyuter savodxonligi kursi (kompyuter/ papkasi). Render'dagi server.js bunga tegmaydi.
+[build]
+  base = "kompyuter"
+  publish = "public"
+  functions = "netlify/functions"

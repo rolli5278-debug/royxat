@@ -1,0 +1,25 @@
+<!doctype html><html lang="uz"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Kompyuter savodxonligi kursiga ro'yxatdan o'tish</title>
+<style>body{font:16px system-ui;max-width:420px;margin:0 auto;padding:24px 16px}
+input,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:12px;margin:6px 0 14px;border:1px solid #bbb;border-radius:8px}
+button{background:#2563eb;color:#fff;border:0}p{min-height:1.4em}
+a.tg{display:block;text-align:center;background:#229ed9;color:#fff;padding:12px;border-radius:8px;text-decoration:none}</style>
+<h2>Kompyuter savodxonligi kursiga ro'yxatdan o'tish</h2>
+<form id=f>
+<label>Ism-familiya *<input name=ism maxlength=100 required></label>
+<label>Telefon *<input name=telefon maxlength=100 required type=tel placeholder="+998 90 123 45 67"></label>
+<label>Izoh<textarea name=izoh maxlength=500></textarea></label>
+<button>Yuborish</button><p id=m></p></form>
+<script>
+f.onsubmit = async (e) => {
+  e.preventDefault(); m.textContent = '...';
+  const r = await fetch('/api/register', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+  if (r.ok || r.status == 409) {
+    const { group } = await r.json().catch(() => ({}));
+    f.reset();
+    m.innerHTML = (r.ok ? "✅ Ro'yxatdan o'tdingiz, rahmat!" : "ℹ️ Siz allaqachon ro'yxatdan o'tgansiz.")
+      + (group ? '<br><br><a class=tg href="' + group + '">Telegram guruhiga qo\'shilish</a>' : '');
+  } else m.textContent = '❌ ' + (await r.text());
+};
+</script>

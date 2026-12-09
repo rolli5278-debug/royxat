@@ -1,0 +1,9 @@
+{
+  "name": "kompyuter-royxat",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "xlsx": "^0.18.5"
+  }
+}
